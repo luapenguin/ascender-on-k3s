@@ -1,0 +1,8 @@
+---
+Ascenderbackup_namespace: Ascender
+Ascenderbackup_name: Ascenderbackup-{{ lookup('pipe', 'date +%Y-%m-%d-%H-%M-%S') }}
+Ascenderbackup_spec:
+  deployment_name: Ascender
+  backup_pvc: Ascender-backup-claim
+Ascenderbackup_timeout: 600
+Ascenderbackup_keep_days: 30

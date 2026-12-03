@@ -1,0 +1,32 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: Ascender-backup
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: Ascender-backup
+rules:
+  - apiGroups:
+      - Ascender.ansible.com
+    resources:
+      - Ascenderbackups
+      - Ascenderrestores
+    verbs:
+      - "*"
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: Ascender-backup
+subjects:
+  - kind: ServiceAccount
+    name: Ascender-backup
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: Ascender-backup

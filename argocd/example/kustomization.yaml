@@ -1,0 +1,35 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: Ascender-argocd
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+secretGenerator:
+  - name: redhat-operators-pull-secret
+    literals:
+      - operator=Ascender
+
+  - name: Ascender-postgres-configuration
+    type: Opaque
+    literals:
+      - host=Ascender-postgres-13
+      - port=5432
+      - database=Ascender
+      - username=Ascender
+      - password=Ansible123!
+      - type=managed
+
+  - name: Ascender-admin-password
+    type: Opaque
+    literals:
+      - password=Ansible123!
+
+resources:
+  - github.com/ansible/Ascender-operator/config/default?ref=2.11.0
+  - Ascender.yaml
+
+images:
+  - name: quay.io/ansible/Ascender-operator
+    newTag: 2.11.0

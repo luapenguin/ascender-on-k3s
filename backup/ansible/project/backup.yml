@@ -1,0 +1,118 @@
+---
+- name: Backing up ASCENDER using ASCENDER Operator
+  gather_facts: false
+  hosts: localhost
+
+  tasks:
+    - name: Construct variables
+      block:
+        - name: Construct default variables
+          ansible.builtin.set_fact:
+            _Ascenderbackup_default:
+              api_version: Ascender.ansible.com/v1beta1
+              kind: ASCENDERBackup
+              namespace: Ascender
+              name: "Ascenderbackup-{{ lookup('pipe', 'date +%Y-%m-%d-%H-%M-%S') }}"
+              spec:
+                deployment_name: Ascender
+                backup_pvc: Ascender-backup-claim
+                clean_backup_on_delete: true
+              timeout: 600
+              keep_days: 30
+
+        - name: Construct custom variables
+          ansible.builtin.set_fact:
+            _Ascenderbackup_config:
+              api_version: "{{ Ascenderbackup_api_version | default(_Ascenderbackup_default.api_version, true) }}"
+              kind: "{{ Ascenderbackup_kind | default(_Ascenderbackup_default.kind, true) }}"
+              namespace: "{{ Ascenderbackup_namespace | default(_Ascenderbackup_default.namespace, true) }}"
+              name: "{{ Ascenderbackup_name | default(_Ascenderbackup_default.name, true) }}"
+              spec: "{{ Ascenderbackup_spec | default(_Ascenderbackup_default.spec, true) }}"
+              timeout: "{{ Ascenderbackup_timeout | default(_Ascenderbackup_default.timeout, true) }}"
+              keep_days: "{{ Ascenderbackup_keep_days | default(_Ascenderbackup_default.keep_days) }}"
+
+        - name: Print active variables
+          ansible.builtin.debug:
+            var: _Ascenderbackup_config
+
+    - name: Construct manifest
+      block:
+        - name: Construct new manifest for ASCENDERBackup resource
+          ansible.builtin.set_fact:
+            _Ascenderbackup_manifest:
+              apiVersion: "{{ _Ascenderbackup_config.api_version }}"
+              kind: "{{ _Ascenderbackup_config.kind }}"
+              metadata:
+                name: "{{ _Ascenderbackup_config.name }}"
+                namespace: "{{ _Ascenderbackup_config.namespace }}"
+              spec: "{{ _Ascenderbackup_config.spec }}"
+
+        - name: Print manifest to be created
+          ansible.builtin.debug:
+            var: _Ascenderbackup_manifest
+
+    - name: Create new backup
+      block:
+        - name: Create new ASCENDERBackup resource and wait for complete
+          kubernetes.core.k8s:
+            state: present
+            definition: "{{ _Ascenderbackup_manifest }}"
+            wait: true
+            wait_condition:
+              reason: Successful
+              status: "True"
+              type: Running
+            wait_timeout: "{{ _Ascenderbackup_config.timeout | int }}"
+          register: _Ascenderbackup_created
+
+        - name: Print created ASCENDERBackup
+          ansible.builtin.debug:
+            var: _Ascenderbackup_created_info
+          vars:
+            _Ascenderbackup_created_info:
+              name: "{{ _Ascenderbackup_created.result.metadata.name }}"
+              creation_timestamp: "{{ _Ascenderbackup_created.result.metadata.creationTimestamp }}"
+              deployment_name: "{{ _Ascenderbackup_created.result.spec.deployment_name }}"
+              backup_pvc: "{{ _Ascenderbackup_created.result.status.backupClaim }}"
+              backup_directory: "{{ _Ascenderbackup_created.result.status.backupDirectory }}"
+
+      rescue:
+        - name: Clean up failed ASCENDERBackup resource
+          kubernetes.core.k8s:
+            state: absent
+            definition: "{{ _Ascenderbackup_manifest }}"
+            wait: true
+
+        - name: Force to fail if the backup was failed
+          ansible.builtin.fail:
+
+    - name: Cleanup outdated backups
+      block:
+        - name: Store current datetime
+          ansible.builtin.set_fact:
+            _Ascenderbackup_now: "{{ lookup('pipe', 'date +%s') }}"
+
+        - name: Gather existing backups
+          kubernetes.core.k8s_info:
+            namespace: "{{ _Ascenderbackup_config.namespace }}"
+            api_version: "{{ _Ascenderbackup_config.api_version }}"
+            kind: "{{ _Ascenderbackup_config.kind }}"
+          register: _Ascenderbackup_all_backups
+
+        - name: Remove outdated backups
+          kubernetes.core.k8s:
+            api_version: "{{ _Ascenderbackup_config.api_version }}"
+            kind: "{{ _Ascenderbackup_config.kind }}"
+            namespace: "{{ _Ascenderbackup_config.namespace }}"
+            name: "{{ item.metadata.name }}"
+            state: absent
+            wait_timeout: "{{ _Ascenderbackup_config.timeout | int }}"
+            wait: true
+          loop: "{{ _Ascenderbackup_all_backups.resources }}"
+          loop_control:
+            label: "{{ item.metadata.name }}"
+          when: >-
+            (_Ascenderbackup_now | int)
+            - ((item.metadata.creationTimestamp | to_datetime('%Y-%m-%dT%H:%M:%S%z')).strftime('%s') | int)
+            > ((_Ascenderbackup_config.keep_days | int) * 86400)
+      when: (_Ascenderbackup_config.keep_days | int) > 0

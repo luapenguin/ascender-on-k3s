@@ -1,0 +1,21 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: Ascender
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+secretGenerator:
+  - name: redhat-operators-pull-secret
+    literals:
+      - operator=Ascender
+
+resources:
+  - github.com/ansible/Ascender-operator/config/default?ref=2.19.1
+
+images:
+  - name: quay.io/ansible/Ascender-operator
+    newTag: 2.19.1
+  - name: gcr.io/kubebuilder/kube-rbac-proxy
+    newName: quay.io/brancz/kube-rbac-proxy

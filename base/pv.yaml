@@ -1,0 +1,29 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: Ascender-postgres-15-volume
+spec:
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 8Gi
+  storageClassName: Ascender-postgres-volume
+  hostPath:
+    path: /data/postgres-15
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: Ascender-projects-volume
+spec:
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 2Gi
+  storageClassName: Ascender-projects-volume
+  hostPath:
+    path: /data/projects
