@@ -134,7 +134,7 @@ Open the Web UI for Argo CD, then click `NEW APP` on `Applications` page. Fill t
 | `GENERAL` | `Application Name` | `Ascender-argocd` |
 | `GENERAL` | `Project Name` | `default` |
 | `GENERAL` | `SYNC POLICY` | `Automatic` |
-| `SOURCE` | `Repository URL` | The URL for your repository, e.g. `https://github.com/kurokobo/Ascender-on-k3s.git` |
+| `SOURCE` | `Repository URL` | The URL for your repository, e.g. `https://github.com/luapenguin/ascender-on-k3s.git` |
 | `SOURCE` | `Revision` | `HEAD`, branch, or tag, e.g. `HEAD` |
 | `SOURCE` | `Path` | The path to the directory where contains `kustomization.yaml`, e.g. `./argocd/example` |
 | `DESTINATION` | `Cluster URL` | `https://kubernetes.default.svc` |
@@ -234,7 +234,7 @@ spec:
   project: default
   source:
     path: ./argocd/example
-    repoURL: https://github.com/kurokobo/Ascender-on-k3s.git
+    repoURL: https://github.com/luapenguin/ascender-on-k3s.git
     targetRevision: HEAD
   syncPolicy:
     automated: {}

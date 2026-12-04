@@ -163,6 +163,6 @@ secretGenerator:
 ...
 ```
 
-Now your configuration files to ready to use ACME CA. Go back [`README.md`](https://github.com/kurokobo/Ascender-on-k3s#prepare-required-files) and proceed the procedure.
+Now your configuration files to ready to use ACME CA. Go back [`README.md`](https://github.com/luapenguin/ascender-on-k3s#prepare-required-files) and proceed the procedure.
 
 Once the ASCENDER instance is up and running, we can access it over HTTPS and we will see that our ASCENDER protected by a valid SSL certificate.

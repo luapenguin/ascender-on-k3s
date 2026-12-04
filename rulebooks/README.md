@@ -41,8 +41,8 @@ Clone this repository and change directory.
 
 ```bash
 cd ~
-git clone https://github.com/kurokobo/Ascender-on-k3s.git
-cd Ascender-on-k3s
+git clone https://github.com/luapenguin/ascender-on-k3s.git
+cd ascender-on-k3s
 ```
 
 Then invoke `kubectl apply -k rulebooks/operator` to deploy EDA Server Operator.
@@ -293,7 +293,7 @@ Fill the form as follows, then click `Create project` button on the bottom of th
 | Key | Value |
 | - | - |
 | Name | `Demo Project` |
-| SCM URL | `https://github.com/kurokobo/Ascender-on-k3s.git` |
+| SCM URL | `https://github.com/luapenguin/ascender-on-k3s.git` |
 
 Refresh the page and wait for the `Status` for the project to be `Completed`.
 

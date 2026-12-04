@@ -49,8 +49,8 @@ This repository includes ready-to-use files as an example to use Ansible Builder
 
 ```bash
 cd ~
-git clone https://github.com/kurokobo/Ascender-on-k3s.git
-cd Ascender-on-k3s/builder
+git clone https://github.com/luapenguin/ascender-on-k3s.git
+cd ascender-on-k3s/builder
 ```
 
 ### Environment in This Example

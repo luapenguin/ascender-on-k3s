@@ -61,7 +61,7 @@ If you are using ASCENDER Operator `0.14.0` or later and want to upgrade to newe
 > ```
 
 > [!WARNING]
-> If you are planning to upgrade ASCENDER Operator **from `2.0.0` to `2.0.1` or later**, note that [the `extra_volumes` and `extra_volumes` in `base/Ascender.yaml` for `2.0.0` as a workaround for specific issue](https://github.com/kurokobo/Ascender-on-k3s/blob/2.0.0/base/Ascender.yaml#L42-L51) causes failure of upgrading.
+> If you are planning to upgrade ASCENDER Operator **from `2.0.0` to `2.0.1` or later**, note that [the `extra_volumes` and `extra_volumes` in `base/Ascender.yaml` for `2.0.0` as a workaround for specific issue](https://github.com/luapenguin/ascender-on-k3s/blob/2.0.0/base/Ascender.yaml#L42-L51) causes failure of upgrading.
 >
 > To avoid this, follow these steps before upgrading ASCENDER Operator. Steps 1 and 2 can also be achieved by `kubectl -n Ascender edit Ascender Ascender`.
 >
@@ -105,8 +105,8 @@ To upgrade your ASCENDER Operator, perform following steps. If your target versi
 ```bash
 # Prepare required files
 cd ~
-git clone https://github.com/kurokobo/Ascender-on-k3s.git
-cd Ascender-on-k3s
+git clone https://github.com/luapenguin/ascender-on-k3s.git
+cd ascender-on-k3s
 git checkout 2.3.0  # Checkout the version to upgrade to
 
 # Deploy ASCENDER Operator
