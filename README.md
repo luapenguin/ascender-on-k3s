@@ -260,13 +260,13 @@ Use HTTPS to sign in with `admin` and the password configured above. If you gene
 
 ## 📝 Back up and Restore Ascender using Ascender Operator
 
-The CIQ operator supports backup and restore. The local examples below are inherited from AWX and have not yet been validated for Ascender 25.6.3; do not apply them as part of the base deployment.
+The manual backup and restore-from-files procedure was validated on K3s with Ascender 25.6.3. Run these procedures separately from the base deployment.
 
 Refer [📁 **Back up Ascender using Ascender Operator**](backup) and [📁 **Restore Ascender using Ascender Operator**](restore) for details.
 
 ## 📝 Additional Guides
 
-These supplementary guides are retained from the original layout and are not part of the validated installation path.
+Except for the manual backup and restore-from-files guides, these supplementary guides are retained from the original layout and were not validated with this deployment.
 
 - [📁 **Back up Ascender using Ascender Operator**](backup)
   - The guide to make backup of your Ascender using Ascender Operator.

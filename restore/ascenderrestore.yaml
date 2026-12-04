@@ -1,0 +1,18 @@
+---
+apiVersion: awx.ansible.com/v1beta1
+kind: AWXRestore
+metadata:
+  name: ascenderrestore-2021-06-06
+  namespace: ascender
+spec:
+  deployment_name: ascender-app
+
+  # Parameters to restore from AWXBackup object
+  #backup_name: ascenderbackup-2021-06-06
+
+  # Parameters to restore from existing files on PVC (without AWXBackup object)
+  #backup_pvc: ascender-backup-claim
+  #backup_dir: /backups/tower-openshift-backup-2021-06-06-105149
+
+  # Uncomment to reveal "censored" logs
+  #no_log: false

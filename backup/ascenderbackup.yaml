@@ -1,0 +1,13 @@
+---
+apiVersion: awx.ansible.com/v1beta1
+kind: AWXBackup
+metadata:
+  name: ascenderbackup-2021-06-06
+  namespace: ascender
+spec:
+  deployment_name: ascender-app
+  backup_pvc: ascender-backup-claim
+  create_backup_pvc: false
+
+  # Uncomment to reveal "censored" logs
+  #no_log: false
