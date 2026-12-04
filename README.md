@@ -83,7 +83,7 @@ Install a specific version of K3s with `--write-kubeconfig-mode 644` to make the
 
 <!-- shell: k3s: install -->
 ```bash
-curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.29.6+k3s2 sh -s - --write-kubeconfig-mode 644
+curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.35.7+k3s1 sh -s - --write-kubeconfig-mode 644
 ```
 
 ### ✅ Install Ascender Operator
