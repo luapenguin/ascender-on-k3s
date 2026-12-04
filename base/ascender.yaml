@@ -28,5 +28,6 @@ spec:
       storage: 8Gi
   projects_persistence: true
   projects_existing_claim: ascender-projects-claim
-  replicas: 1
+  web_replicas: 1
+  task_replicas: 1
   garbage_collect_secrets: false
