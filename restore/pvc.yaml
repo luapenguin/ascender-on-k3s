@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: Ascender-projects-claim
+  name: ascender-projects-claim
 spec:
   accessModes:
     - ReadWriteOnce
@@ -10,13 +10,13 @@ spec:
   resources:
     requests:
       storage: 2Gi
-  storageClassName: Ascender-projects-volume
+  storageClassName: ascender-projects-volume
 
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: Ascender-backup-claim
+  name: ascender-backup-claim
 spec:
   accessModes:
     - ReadWriteOnce
@@ -24,4 +24,4 @@ spec:
   resources:
     requests:
       storage: 4Gi
-  storageClassName: Ascender-backup-volume
+  storageClassName: ascender-backup-volume
