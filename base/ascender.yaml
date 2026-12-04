@@ -1,0 +1,32 @@
+# Ascender Operator 25.6.3 reconciles Ascender through the AWX API.
+apiVersion: awx.ansible.com/v1beta1
+kind: AWX
+metadata:
+  name: ascender-app
+spec:
+  image: ghcr.io/ctrliq/ascender
+  image_version: '25.6.3'
+  init_container_image: ghcr.io/ctrliq/ascender-ee
+  init_container_image_version: '25.6.3'
+  control_plane_ee_image: ghcr.io/ctrliq/ascender-ee:25.6.3
+  ee_images:
+    - name: Ascender EE 25.6.3
+      image: ghcr.io/ctrliq/ascender-ee:25.6.3
+  admin_user: admin
+  admin_password_secret: ascender-app-admin-password
+  service_type: ClusterIP
+  ingress_type: ingress
+  ingress_class_name: traefik
+  ingress_hosts:
+    - hostname: ascender.example.com
+      tls_secret: ascender-tls-secret
+  postgres_configuration_secret: ascender-app-postgres-configuration
+  postgres_data_volume_init: true
+  postgres_storage_class: ascender-postgres-volume
+  postgres_storage_requirements:
+    requests:
+      storage: 8Gi
+  projects_persistence: true
+  projects_existing_claim: ascender-projects-claim
+  replicas: 1
+  garbage_collect_secrets: false

@@ -1,21 +1,35 @@
----
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: Ascender
-
-generatorOptions:
-  disableNameSuffixHash: true
-
-secretGenerator:
-  - name: redhat-operators-pull-secret
-    literals:
-      - operator=Ascender
-
+namespace: ascender
 resources:
-  - github.com/ansible/Ascender-operator/config/default?ref=2.19.1
-
+  - https://github.com/ctrliq/ascender-operator/config/default?ref=25.6.3
 images:
-  - name: quay.io/ansible/Ascender-operator
-    newTag: 2.19.1
-  - name: gcr.io/kubebuilder/kube-rbac-proxy
-    newName: quay.io/brancz/kube-rbac-proxy
+  - name: ghcr.io/ctrliq/ascender-operator
+    newTag: 25.6.3
+# The AWX API CRDs keep their required names. Give the cluster-wide
+# metrics RBAC its own names so it does not overwrite AWX's bindings.
+patches:
+  - target:
+      kind: ClusterRole
+      name: awx-operator-proxy-role
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: ascender-operator-proxy-role
+  - target:
+      kind: ClusterRole
+      name: awx-operator-metrics-reader
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: ascender-operator-metrics-reader
+  - target:
+      kind: ClusterRoleBinding
+      name: awx-operator-proxy-rolebinding
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: ascender-operator-proxy-rolebinding
+      - op: replace
+        path: /roleRef/name
+        value: ascender-operator-proxy-role
