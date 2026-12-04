@@ -2,3 +2,7 @@
 zig-out/
 zig-pkg/
 *.o
+
+# Local Ascender deployment credentials
+/base/tls.crt
+/base/tls.key
