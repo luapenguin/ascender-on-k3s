@@ -111,16 +111,16 @@ Before continuing, use the following command to confirm the controller is runnin
 ```bash
 $ kubectl -n ascender get all
 NAME                                                   READY   STATUS    RESTARTS   AGE
-pod/awx-operator-controller-manager-68d787cfbd-kjfg7   2/2     Running   0          16s
+pod/ascender-operator-controller-manager-68d787cfbd-kjfg7   2/2     Running   0          16s
 
 NAME                                                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-service/awx-operator-controller-manager-metrics-service   ClusterIP   10.43.150.245   <none>        8443/TCP   16s
+service/ascender-operator-controller-manager-metrics-service   ClusterIP   10.43.150.245   <none>        8443/TCP   16s
 
 NAME                                              READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/awx-operator-controller-manager   1/1     1            1           16s
+deployment.apps/ascender-operator-controller-manager   1/1     1            1           16s
 
 NAME                                                         DESIRED   CURRENT   READY   AGE
-replicaset.apps/awx-operator-controller-manager-68d787cfbd   1         1         1       16s
+replicaset.apps/ascender-operator-controller-manager-68d787cfbd   1         1         1       16s
 ```
 
 ### ✅ Prepare required files to deploy Ascender
@@ -185,17 +185,17 @@ Deploy Ascender, this takes a few minutes to complete. CIQ 25.6.3 uses `kind: AW
 kubectl apply -k base
 ```
 
-To monitor the progress of the deployment, check the logs of `deployments/awx-operator-controller-manager`:
+To monitor the progress of the deployment, check the logs of `deployments/ascender-operator-controller-manager`:
 
 <!-- shell: instance: gather logs -->
 ```bash
-kubectl -n ascender logs -f deployments/awx-operator-controller-manager -c awx-manager
+kubectl -n ascender logs -f deployments/ascender-operator-controller-manager -c awx-manager
 ```
 
 Example of a successful reconciliation log:
 
 ```txt
-$ kubectl -n ascender logs -f deployments/awx-operator-controller-manager -c awx-manager
+$ kubectl -n ascender logs -f deployments/ascender-operator-controller-manager -c awx-manager
 ...
 ----- Ansible Task Status Event StdOut (awx.ansible.com/v1beta1, Kind=AWX, ascender/ascender-app) -----
 PLAY RECAP *********************************************************************
@@ -211,24 +211,24 @@ NAME                      AGE
 awx.awx.ansible.com/ascender-app   6m48s
 
 NAME                                                  READY   STATUS      RESTARTS   AGE
-pod/awx-operator-controller-manager-59b86c6fb-4zz9r   2/2     Running     0          7m22s
+pod/ascender-operator-controller-manager-59b86c6fb-4zz9r   2/2     Running     0          7m22s
 pod/ascender-app-postgres-15-0                                 1/1     Running     0          6m33s
 pod/ascender-app-web-549f7fdbc5-htpl9                          3/3     Running     0          6m5s
 pod/ascender-app-migration-25.6.3-kglht                        0/1     Completed   0          4m36s
 pod/ascender-app-task-7d4fcdd449-mqkp2                         4/4     Running     0          6m4s
 
 NAME                                                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-service/awx-operator-controller-manager-metrics-service   ClusterIP   10.43.58.194    <none>        8443/TCP   7m33s
+service/ascender-operator-controller-manager-metrics-service   ClusterIP   10.43.58.194    <none>        8443/TCP   7m33s
 service/ascender-app-postgres-15                                   ClusterIP   None            <none>        5432/TCP   6m33s
 service/ascender-app-service                                       ClusterIP   10.43.180.226   <none>        80/TCP     6m7s
 
 NAME                                              READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/awx-operator-controller-manager   1/1     1            1           7m33s
+deployment.apps/ascender-operator-controller-manager   1/1     1            1           7m33s
 deployment.apps/ascender-app-web                           1/1     1            1           6m5s
 deployment.apps/ascender-app-task                          1/1     1            1           6m4s
 
 NAME                                                        DESIRED   CURRENT   READY   AGE
-replicaset.apps/awx-operator-controller-manager-59b86c6fb   1         1         1       7m22s
+replicaset.apps/ascender-operator-controller-manager-59b86c6fb   1         1         1       7m22s
 replicaset.apps/ascender-app-web-549f7fdbc5                          1         1         1       6m5s
 replicaset.apps/ascender-app-task-7d4fcdd449                         1         1         1       6m4s
 
