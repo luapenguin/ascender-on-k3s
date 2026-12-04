@@ -8,7 +8,7 @@ An example implementation of Ascender on single node K3s using Ascender Operator
 - Fixed (configurable) passwords for Ascender and PostgreSQL
 - Fixed (configurable) versions of Ascender
 
-This guide follows [awx-on-k3s](https://github.com/kurokobo/awx-on-k3s) and deploys the versions from [CIQ Ascender Installer 25.6.3](https://github.com/ctrliq/ascender-install/tree/25.6.3) without running its installer.
+This guide follows [awx-on-k3s](https://github.com/luapenguin/ascender-on-k3s) and deploys the versions from [CIQ Ascender Installer 25.6.3](https://github.com/ctrliq/ascender-install/tree/25.6.3) without running its installer.
 
 <!-- omit in toc -->
 ## 📝 Table of Contents

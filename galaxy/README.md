@@ -32,7 +32,7 @@ In this guide, [Galaxy Operator](https://github.com/ansible/galaxy-operator) is 
 ## Environment
 
 > [!WARNING]
-> Galaxy NG deployed with this procedure will not be used as container registry due to [a known issue](https://github.com/ansible/galaxy-operator/issues/74). If you want to use fully working Galaxy NG, follow [the old version of this guide that uses Pulp Operator instead](https://github.com/kurokobo/Ascender-on-k3s/tree/2.12.1/galaxy#deploy-on-kubernetes-pulp-operator).
+> Galaxy NG deployed with this procedure will not be used as container registry due to [a known issue](https://github.com/ansible/galaxy-operator/issues/74). If you want to use fully working Galaxy NG, follow [the old version of this guide that uses Pulp Operator instead](https://github.com/luapenguin/ascender-on-k3s/tree/2.12.1/galaxy#deploy-on-kubernetes-pulp-operator).
 
 - Galaxy Operator 2024.5.8
 - Galaxy NG
@@ -47,8 +47,8 @@ Clone this repository and change directory.
 
 ```bash
 cd ~
-git clone https://github.com/kurokobo/Ascender-on-k3s.git
-cd Ascender-on-k3s
+git clone https://github.com/luapenguin/ascender-on-k3s.git
+cd ascender-on-k3s
 ```
 
 Then invoke `kubectl apply -k galaxy/operator` to deploy Galaxy Operator.

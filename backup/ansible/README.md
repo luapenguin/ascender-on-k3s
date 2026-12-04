@@ -142,7 +142,7 @@ In this case, the PostgreSQL db will be dumped while the job is running, so comp
      ```
 
 2. Add a new Project including the playbook.
-   - You can specify this repository (`https://github.com/kurokobo/Ascender-on-k3s.git`) directly, but use with caution. The playbook in this repository is subject to change without notice. You can use [Tag](https://github.com/kurokobo/Ascender-on-k3s/tags) or [Commit](https://github.com/kurokobo/Ascender-on-k3s/commits/main) to fix the version to be used.
+   - You can specify this repository (`https://github.com/luapenguin/ascender-on-k3s.git`) directly, but use with caution. The playbook in this repository is subject to change without notice. You can use [Tag](https://github.com/luapenguin/ascender-on-k3s/tags) or [Commit](https://github.com/luapenguin/ascender-on-k3s/commits/main) to fix the version to be used.
 3. Add a new Job Template which uses the playbook.
    - Select the appropriate `Inventory`. The bundled `Demo Inventory` is enough to use. If you specify your own inventory, ensure `localhost` is defined in the inventory and the following variables are enabled for `localhost`.
      - `ansible_connection: local`
