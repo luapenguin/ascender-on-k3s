@@ -10,6 +10,20 @@ images:
 # metrics RBAC its own names so it does not overwrite AWX's bindings.
 patches:
   - target:
+      kind: Deployment
+      name: awx-operator-controller-manager
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: ascender-operator-controller-manager
+  - target:
+      kind: Service
+      name: awx-operator-controller-manager-metrics-service
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: ascender-operator-controller-manager-metrics-service
+  - target:
       kind: ClusterRole
       name: awx-operator-proxy-role
     patch: |-
