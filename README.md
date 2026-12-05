@@ -29,7 +29,7 @@ This guide follows [awx-on-k3s](https://github.com/luapenguin/ascender-on-k3s) a
 
 - Reference environment for a fresh K3s host:
   - CentOS Stream 9 (Minimal)
-  - K3s v1.29.6+k3s2
+  - K3s v1.35.7+k3s1
 - Products that will be deployed:
   - Ascender Operator 25.6.3
   - Ascender 25.6.3
